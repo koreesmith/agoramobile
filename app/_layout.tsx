@@ -50,6 +50,7 @@ function getRouteForNotification(data: Record<string, string>): string | null {
     case 'friend_accepted':
     case 'fediverse_follow':
     case 'atproto_follow':
+    case 'account_moved':
       return actor_username ? `/profile/${actor_username}` : '/(tabs)/connections'
     case 'group_join_request':
     case 'group_join_approved':
