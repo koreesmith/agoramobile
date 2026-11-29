@@ -28,6 +28,8 @@ const ICONS: Record<string, any> = {
   // through to the placeholder below. Web renders all of them, so the icon and
   // wording choices are matched rather than invented.
   fediverse_follow: 'planet', atproto_follow: 'cloud',
+  // AGORA-469: someone you follow or are friends with moved to a new account.
+  account_moved: 'arrow-forward-circle',
   group_join_request: 'people', group_join_approved: 'checkmark-circle',
   group_join_rejected: 'close-circle', group_invite_accepted: 'people',
   group_tag: 'pricetag', page_post: 'newspaper', page_member_invite: 'mail-open',
@@ -49,6 +51,7 @@ const COLORS: Record<string, string> = {
   waitlist_signup: '#8b5cf6', waitlist_join: '#8b5cf6',
   waitlist_joined: '#8b5cf6', waitlist: '#8b5cf6',
   fediverse_follow: '#0ea5e9', atproto_follow: '#0ea5e9',
+  account_moved: '#0ea5e9',
   group_join_request: '#486581', group_join_approved: '#22c55e',
   group_join_rejected: '#ef4444', group_invite_accepted: '#22c55e',
   group_tag: '#3b82f6', page_post: '#486581', page_member_invite: '#8b5cf6',
@@ -71,6 +74,8 @@ const TEXT: Record<string, string> = {
   waitlist_joined: 'joined the waitlist', waitlist: 'joined the waitlist',
   fediverse_follow: 'followed you from the Fediverse',
   atproto_follow: 'followed you on Bluesky',
+  // AGORA-469: the new account's handle follows, from the notification's data.
+  account_moved: 'moved to',
   group_join_request: 'wants to join your group',
   group_join_approved: 'approved your request to join a group',
   group_join_rejected: 'declined your request to join a group',
@@ -177,7 +182,7 @@ export default function NotificationsScreen() {
     // post_id, and a row that navigates nowhere is only marginally better than
     // one that says nothing. Destinations match web's notifTarget.
     if (n.type === 'friend_request' || n.type === 'friend_accepted'
-      || n.type === 'fediverse_follow' || n.type === 'atproto_follow') {
+      || n.type === 'fediverse_follow' || n.type === 'atproto_follow' || n.type === 'account_moved') {
       // A follow has no post to land on, so it routes to the follower. Remote
       // stubs carry the synthetic handle@domain username, which /profile
       // already resolves.
@@ -243,7 +248,7 @@ export default function NotificationsScreen() {
                   ) : (
                     <>
                       <Text style={{ fontWeight: '600' }}>{formatActorLabel(n)}</Text>
-                      {' '}{TEXT[n.type] || 'sent you a notification'}
+                      {' '}{TEXT[n.type] || 'sent you a notification'}{n.type === 'account_moved' && n.data ? ` ${n.data}` : ''}
                     </>
                   )}
                 </Text>
