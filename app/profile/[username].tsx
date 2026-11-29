@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { View, Text, ScrollView, TouchableOpacity, Image, RefreshControl, Alert, StyleSheet } from 'react-native'
+import { View, Text, ScrollView, TouchableOpacity, Image, RefreshControl, Alert, Linking, StyleSheet } from 'react-native'
 import { useLocalSearchParams, router, Stack } from 'expo-router'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { Ionicons } from '@expo/vector-icons'
@@ -264,6 +264,35 @@ export default function ProfileViewScreen() {
         scrollEventThrottle={200}
         refreshControl={<RefreshControl refreshing={isRefetching} onRefresh={refetch} tintColor={c.primary} />}
       >
+
+        {/* AGORA-472: an account that moved says where, and links there. A friend
+            of an Agora account asks the new one from its own profile. */}
+        {(profile as any).moved_to_actor_url ? (
+          <TouchableOpacity
+            onPress={() => (profile as any).moved_to_username
+              ? router.push(`/profile/${(profile as any).moved_to_username}`)
+              : Linking.openURL((profile as any).moved_to_actor_url)}
+            style={[s.movedBanner, { backgroundColor: c.primaryBg, borderColor: c.primary }]}
+          >
+            <Ionicons name="arrow-forward-circle" size={22} color={c.primary} />
+            <View style={{ flex: 1 }}>
+              <Text style={{ color: c.text, fontWeight: '700', fontSize: 15 }}>
+                {isSelf ? 'You moved this account' : `${profile.display_name || profile.username} has moved`}
+              </Text>
+              <Text style={{ color: c.textMuted, fontSize: 14, marginTop: 2 }}>
+                {isSelf ? 'It now points to ' : 'Find them at '}
+                <Text style={{ color: c.primary, fontWeight: '600' }}>
+                  {(profile as any).moved_to_username || (profile as any).moved_to_handle || (profile as any).moved_to_actor_url}
+                </Text>
+              </Text>
+              {!isSelf && (
+                <Text style={{ color: c.textLight, fontSize: 12, marginTop: 4 }}>
+                  Friendships do not move. If you were friends, send a friend request to the new account.
+                </Text>
+              )}
+            </View>
+          </TouchableOpacity>
+        ) : null}
 
         {/* Cover */}
         <View style={[s.cover, { backgroundColor: c.primaryBg }]}>
@@ -602,6 +631,7 @@ export default function ProfileViewScreen() {
 }
 
 const s = StyleSheet.create({
+  movedBanner: { flexDirection: 'row', alignItems: 'flex-start', gap: 10, margin: 12, padding: 12, borderRadius: 12, borderWidth: 1 },
   blockedWrap:   { alignItems: 'center', paddingHorizontal: 32, paddingTop: 48 },
   blockedText:   { fontSize: 15, lineHeight: 21, textAlign: 'center', marginTop: 14 },
   cover:         { height: 100 },

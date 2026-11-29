@@ -368,6 +368,25 @@ export const atprotoApi = {
 
 // ── Custom domain handles (AGORA-278) ────────────────────────────────────────
 // One claim per account: the endpoints are singular and take no id.
+// ── Account migration (AGORA-463, AGORA-472) ─────────────────────────────────
+// Mirrors web's migrationApi. What moving costs and when it is allowed come
+// from the server, so the app and the web say the same thing.
+export const migrationApi = {
+  listAliases:  ()                  => api.get('/users/me/aliases'),
+  addAlias:     (handle: string)    => api.post('/users/me/aliases', { handle }),
+  removeAlias:  (actorUrl: string)  => api.delete('/users/me/aliases', { params: { actor_url: actorUrl } }),
+  moveStatus:   ()                  => api.get('/users/me/move'),
+  startMove:    (handle: string, confirmUsername: string) =>
+                  api.post('/users/me/move', { handle, confirm_username: confirmUsername }),
+  // file is { uri, name, type }, as for every other upload from the phone.
+  importFollowing: (file: any) => {
+    const form = new FormData()
+    form.append('file', file)
+    return api.post('/federation/following/import', form, { headers: { 'Content-Type': 'multipart/form-data' } })
+  },
+  importStatus: ()                  => api.get('/federation/following/import'),
+}
+
 export const customDomainApi = {
   get:     ()               => api.get('/custom-domain'),
   claim:   (domain: string) => api.post('/custom-domain', { domain }),

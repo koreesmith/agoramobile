@@ -279,6 +279,8 @@ export default function SettingsScreen() {
         <Row icon="mail-outline" label="Change email" onPress={() => setSection('email')} />
         <Row icon="key-outline" label="Change password" onPress={() => setSection('password')} />
         <Row icon="globe-outline" label="Custom domain" onPress={() => router.push('/custom-domain')} />
+        {/* AGORA-472: move to or from this account */}
+        <Row icon="swap-horizontal-outline" label="Moving accounts" onPress={() => router.push('/account-migration')} />
         {invitesEnabled && (
           <Row icon="mail-outline" label="Invite a friend" onPress={() => router.push('/invite-friend')} />
         )}
