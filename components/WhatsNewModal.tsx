@@ -5,66 +5,37 @@ import * as SecureStore from 'expo-secure-store'
 import { Ionicons } from '@expo/vector-icons'
 import { useC } from '../constants/ColorContext'
 
-// AGORA-448: moved on for 5.0.0 so anyone who dismissed the 4.1.0 list sees the
+// AGORA-473: moved on for 6.0.0 so anyone who dismissed the 5.0.0 list sees the
 // new one once.
-const WHATS_NEW_VERSION = '5.0.0'
+const WHATS_NEW_VERSION = '6.0.0'
 const STORAGE_KEY = 'last_seen_whats_new'
 
 const FEATURES: { icon: string; title: string; desc: string; link?: string; linkText?: string }[] = [
   {
-    icon: 'play-circle-outline',
-    title: 'Reels',
-    desc: 'Watch short videos one after another. Following shows reels from the people you follow, and Discover shows reels from around the network. Videos you have already watched are skipped.',
-    link: '/reels',
-    linkText: 'Watch Reels →',
+    icon: 'swap-horizontal-outline',
+    title: 'Move to Agora',
+    desc: 'Bring a Mastodon or other Fediverse account here, with its followers. Add your old account, then start the move from it.',
+    link: '/account-migration',
+    linkText: 'Open Moving accounts →',
   },
   {
-    icon: 'videocam-outline',
-    title: 'Make a reel',
-    desc: 'Record a video or choose one, trim it, pick the cover frame and post it. It uploads in the background while you keep using the app. Reels also reach the Fediverse.',
-    link: '/new-reel',
-    linkText: 'Make a reel →',
+    icon: 'exit-outline',
+    title: 'Move away',
+    desc: 'Move your Agora account to another account on the Fediverse. You are shown what the move costs before you confirm, and this account stays as a redirect to the new one.',
+    link: '/account-migration',
+    linkText: 'Open Moving accounts →',
   },
   {
-    icon: 'apps-outline',
-    title: 'Customize the bottom bar',
-    desc: 'Press and hold a tab to choose which places stay in the bar. The rest move to More. Home and Profile always stay.',
+    icon: 'list-outline',
+    title: 'Keep who you follow',
+    desc: 'Paste the accounts you follow from your old account and watch it work through the list. Export your own list to take it somewhere else.',
+    link: '/account-migration',
+    linkText: 'Import a list →',
   },
   {
-    icon: 'pin-outline',
-    title: 'Pinned posts',
-    desc: 'Pin up to three of your own posts to the top of your profile. Use the menu on a post to pin or unpin it.',
-  },
-  {
-    icon: 'chatbubble-ellipses-outline',
-    title: 'Notifications jump to the comment',
-    desc: 'Tap a notification about a comment and the post opens at that comment, highlighted, even in a long thread.',
-    link: '/(tabs)/notifications',
-    linkText: 'Open Notifications →',
-  },
-  {
-    icon: 'flash-outline',
-    title: 'Reactions show instantly',
-    desc: 'Reactions on posts and comments appear the moment you pick them, and the timeline stays where it is. If one cannot be saved, it goes back and says so.',
-  },
-  {
-    icon: 'play-forward-outline',
-    title: 'Skip and seek in reels',
-    desc: 'Tap a reel for back and forward 10 seconds, and drag the bar at the bottom to jump around the video.',
-    link: '/reels',
-    linkText: 'Watch Reels →',
-  },
-  {
-    icon: 'filter-outline',
-    title: 'Content settings',
-    desc: 'Muted keywords and hidden posts now live together under Settings, Content.',
-    link: '/muted-keywords',
-    linkText: 'Open muted keywords →',
-  },
-  {
-    icon: 'document-text-outline',
-    title: 'Drafts',
-    desc: 'Save a post to finish later. Tap the draft icon in the composer, then pick it from Drafts when you are ready. Drafts are kept for 90 days.',
+    icon: 'arrow-forward-circle-outline',
+    title: 'When someone you follow moves',
+    desc: 'You follow their new account automatically and get a notification saying where they went. Friendships do not move, so if a friend moves to a new Agora account, send the new one a friend request.',
   },
 ]
 
